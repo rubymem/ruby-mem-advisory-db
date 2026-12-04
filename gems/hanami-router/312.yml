@@ -3,7 +3,7 @@ gem: hanami-router
 framework: hanami
 url: https://github.com/hanami/hanami-router/pull/312
 title: Unbounded memory growth in Trie#find path segment cache
-date: 2026-10-15
+date: 2026-09-25
 description: |
   Hanami::Router::Trie#segments_from saved the split segments of every
   request path in a @segments_map hash on the router, and nothing ever cleared
@@ -18,3 +18,4 @@ patched_versions:
 related:
   url:
     - https://github.com/hanami/hanami-router/pull/279
+    - https://github.com/hanami/hanami-router/issues/310
