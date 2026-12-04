@@ -1,0 +1,21 @@
+---
+gem: hanami-router
+framework: hanami
+url: https://github.com/hanami/hanami-router/pull/312
+title: Unbounded memory growth in Trie#find path segment cache
+date: 2026-09-25
+description: |
+  Hanami::Router::Trie#segments_from saved the split segments of every
+  request path in a @segments_map hash on the router, and nothing ever cleared
+  it. Each unique path, such as IDs, slugs or random paths from scanners, adds
+  an entry that lasts for the life of the process. That makes memory grow
+  without limit. The cache came in with #279 and was removed in #312.
+unaffected_versions:
+  - "< 2.3.0.beta2"
+patched_versions:
+  - "~> 2.3.2"
+  - ">= 3.1.0.rc1"
+related:
+  url:
+    - https://github.com/hanami/hanami-router/pull/279
+    - https://github.com/hanami/hanami-router/issues/310
